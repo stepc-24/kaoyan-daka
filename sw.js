@@ -1,6 +1,6 @@
 /* Service Worker — 离线缓存，使应用可安装、可离线使用 */
 
-const CACHE = 'kaoyan28-v2';
+const CACHE = 'kaoyan28-v3';
 const ASSETS = [
   './',
   './index.html',
