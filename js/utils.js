@@ -35,6 +35,7 @@ function monthLabel(s) { return (parseDate(s).getMonth() + 1) + '月'; }
 function emptyRecord() {
   return {
     subjectHours: {}, tasks: [], mood: null, reflection: '', subjectProgress: {},
+    top3: [], problemCounts: {}, mistakes: {}, reciteCount: 0,
     health: {
       water: 0,
       meals: { breakfast: '', lunch: '', dinner: '', snack: '' },
@@ -68,6 +69,10 @@ function isCheckedIn(r) {
   if (!r) return false;
   return Object.keys(r.subjectHours || {}).some(k => Number(r.subjectHours[k]) > 0)
     || (r.tasks || []).length > 0
+    || (r.top3 || []).length > 0
+    || Object.keys(r.problemCounts || {}).some(k => Number(r.problemCounts[k]) > 0)
+    || Object.keys(r.mistakes || {}).some(k => (r.mistakes[k] || []).length > 0)
+    || Number(r.reciteCount || 0) > 0
     || r.mood != null
     || (r.reflection || '').trim() !== ''
     || Object.keys(r.subjectProgress || {}).length > 0;
@@ -103,6 +108,17 @@ function currentStreak() {
 }
 function totalCheckedDays() {
   return Object.values(STATE.records).filter(isCheckedIn).length;
+}
+function recitedOn(date) {
+  const r = getRecord(date);
+  return !!(r && Number(r.reciteCount || 0) > 0);
+}
+function reciteStreak() {
+  let end = todayStr();
+  if (!recitedOn(end)) end = addDays(end, -1);
+  let n = 0, d = end;
+  while (recitedOn(d)) { n++; d = addDays(d, -1); }
+  return n;
 }
 function totalHoursAll() {
   return Object.values(STATE.records).reduce((a, r) => a + totalHours(r), 0);
