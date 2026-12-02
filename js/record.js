@@ -95,7 +95,7 @@ function renderRecord() {
       <div class="recite-row">
         <div class="grow">
           <div class="sub-label">单词 / 背诵（今日数量）</div>
-          <div class="recite-hint">🔥 连续 ${reciteStreak()} 天</div>
+          <div class="recite-hint" id="reciteHint">🔥 连续 ${reciteStreak()} 天</div>
         </div>
         <div class="stepper">
           <button id="reciteMinus" aria-label="减少">−</button>
@@ -336,6 +336,8 @@ function bindRecordEvents(view) {
     v = Math.max(0, Math.round(Number(v) || 0));
     rec.reciteCount = v;
     reciteVal.value = v;
+    const hint = document.getElementById('reciteHint');
+    if (hint) hint.textContent = '🔥 连续 ' + reciteStreak() + ' 天';
     persist(); saveToast();
   };
   view.querySelector('#recitePlus').addEventListener('click', () => setRecite((rec.reciteCount || 0) + 10));
