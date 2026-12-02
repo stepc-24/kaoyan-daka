@@ -23,6 +23,14 @@ function renderSettings() {
     </section>
 
     <section class="card">
+      <div class="card-title">学习目标</div>
+      <div class="setting-row">
+        <div class="grow"><div class="t">每日目标时长</div><div class="d">用于首页「今日学习目标」达成率</div></div>
+        <input type="number" id="dailyGoalHours" min="0" step="0.5" value="${esc(s.dailyGoalHours)}" style="width:90px" />
+      </div>
+    </section>
+
+    <section class="card">
       <div class="card-title">学习科目</div>
       <div class="subjects-list" id="subjectsList"></div>
       <div class="task-add" style="margin-top:12px">
@@ -96,6 +104,16 @@ function bindSettingsEvents() {
     STATE.settings.examDate = e.target.value;
     saveState();
     toast('已更新考研日期');
+  });
+
+  view.querySelector('#dailyGoalHours').addEventListener('change', e => {
+    let v = Number(e.target.value);
+    if (isNaN(v) || v < 0) v = 0;
+    v = Math.round(v * 10) / 10;
+    STATE.settings.dailyGoalHours = v;
+    saveState();
+    e.target.value = v;
+    toast('已更新每日目标时长');
   });
 
   /* 科目 */
