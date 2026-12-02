@@ -30,7 +30,7 @@ function requestNotification() {
   if (Notification.permission === 'default') Notification.requestPermission();
 }
 
-const TABS = { record: renderRecord, timer: renderTimer, stats: renderStats, settings: renderSettings };
+const TABS = { record: renderRecord, timer: renderTimer, stats: renderStats, health: renderHealth, settings: renderSettings };
 
 function switchTab(tab) {
   if (!TABS[tab]) return;
