@@ -8,6 +8,7 @@ const DEFAULTS = {
   settings: {
     examDate: '2027-12-25',
     subjects: DEFAULT_SUBJECTS.slice(),
+    dailyGoalHours: 6,
     reminderTime: '21:00',
     reminderOn: true,
     theme: 'dark'
@@ -21,6 +22,7 @@ function normalize(data) {
   if (s && typeof s === 'object') {
     if (s.examDate) out.settings.examDate = s.examDate;
     if (Array.isArray(s.subjects) && s.subjects.length) out.settings.subjects = s.subjects;
+    if (typeof s.dailyGoalHours === 'number' && s.dailyGoalHours >= 0) out.settings.dailyGoalHours = s.dailyGoalHours;
     if (s.reminderTime) out.settings.reminderTime = s.reminderTime;
     if (typeof s.reminderOn === 'boolean') out.settings.reminderOn = s.reminderOn;
     if (s.theme === 'light' || s.theme === 'dark') out.settings.theme = s.theme;
