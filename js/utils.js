@@ -33,14 +33,35 @@ function monthLabel(s) { return (parseDate(s).getMonth() + 1) + '月'; }
 /* ---------------- 记录 ---------------- */
 
 function emptyRecord() {
-  return { subjectHours: {}, tasks: [], mood: null, reflection: '', subjectProgress: {} };
+  return {
+    subjectHours: {}, tasks: [], mood: null, reflection: '', subjectProgress: {},
+    health: {
+      water: 0,
+      meals: { breakfast: '', lunch: '', dinner: '', snack: '' },
+      workout: { beforeMeal: '', afterMeal: '', exercises: [] }
+    }
+  };
+}
+function normalizeHealth(h) {
+  const base = emptyRecord().health;
+  const meals = Object.assign({}, base.meals, (h && h.meals) || {});
+  const workout = Object.assign({}, base.workout, (h && h.workout) || {});
+  workout.exercises = Array.isArray(workout.exercises) ? workout.exercises : [];
+  return {
+    water: (h && typeof h.water === 'number' && isFinite(h.water)) ? h.water : 0,
+    meals,
+    workout
+  };
 }
 function getRecord(date) {
   return (typeof STATE !== 'undefined' && STATE.records[date]) || null;
 }
 function getDayRecord(date) {
   const r = getRecord(date);
-  return r ? Object.assign(emptyRecord(), JSON.parse(JSON.stringify(r))) : emptyRecord();
+  if (!r) return emptyRecord();
+  const rec = Object.assign(emptyRecord(), JSON.parse(JSON.stringify(r)));
+  rec.health = normalizeHealth(rec.health);
+  return rec;
 }
 
 function isCheckedIn(r) {
